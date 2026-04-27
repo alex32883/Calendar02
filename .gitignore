@@ -20,6 +20,10 @@
 # production
 /build
 
+# local libsql
+/local.db
+local.db
+
 # misc
 .DS_Store
 *.pem
