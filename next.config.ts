@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Ensure Drizzle migration SQL is present in the Vercel serverless bundle.
+  outputFileTracingIncludes: {
+    "/*": ["./src/db/migrations/**/*"],
+  },
 };
 
 export default nextConfig;

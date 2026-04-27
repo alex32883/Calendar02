@@ -4,6 +4,8 @@ import { getDb } from "@/db";
 import { tasks } from "@/db/schema";
 import { updateTaskSchema } from "@/lib/validators";
 
+export const runtime = "nodejs";
+
 type RouteContext = { params: Promise<{ id: string }> };
 
 export async function PATCH(request: Request, context: RouteContext) {
@@ -26,7 +28,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     if (patch.title !== undefined) updates.title = patch.title;
     if (patch.taskDate !== undefined) updates.taskDate = patch.taskDate;
     if (patch.taskTime !== undefined) updates.taskTime = patch.taskTime;
-    const db = getDb();
+    const db = await getDb();
     await db.update(tasks).set(updates).where(eq(tasks.id, id));
     const [row] = await db.select().from(tasks).where(eq(tasks.id, id));
     if (!row) {
@@ -50,7 +52,7 @@ export async function PATCH(request: Request, context: RouteContext) {
 export async function DELETE(_request: Request, context: RouteContext) {
   try {
     const { id } = await context.params;
-    const db = getDb();
+    const db = await getDb();
     await db.delete(tasks).where(eq(tasks.id, id));
     return new NextResponse(null, { status: 204 });
   } catch (e) {

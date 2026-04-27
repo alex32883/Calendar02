@@ -4,6 +4,8 @@ import { getDb } from "@/db";
 import { tasks } from "@/db/schema";
 import { createTaskSchema, listTasksQuerySchema } from "@/lib/validators";
 
+export const runtime = "nodejs";
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -18,7 +20,7 @@ export async function GET(request: Request) {
       );
     }
     const { from, to } = parsed.data;
-    const db = getDb();
+    const db = await getDb();
     const rows = await db
       .select()
       .from(tasks)
@@ -53,7 +55,7 @@ export async function POST(request: Request) {
     const { title, taskDate, taskTime } = parsed.data;
     const id = crypto.randomUUID();
     const createdAt = new Date().toISOString();
-    const db = getDb();
+    const db = await getDb();
     const timeValue = taskTime ?? null;
     await db.insert(tasks).values({
       id,
